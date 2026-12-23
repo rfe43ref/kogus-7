@@ -31,6 +31,8 @@ export const fisilti=(g=.2,p=R()*1.4-.7)=>{let t=0;for(let i=0;i<9;i++){const d=
 export const telefon=(g,p=0)=>{for(let k=0;k<2;k++)for(let i=0;i<16;i++)tone(i%2?1320:1660,.035,g*.12,'square',k*.62+i*.028,i%2?1320:1660,p)},cizirti=(g,p=0)=>noise(5200,.24,g,p,'bandpass',.7);
 export function sting(g=1){noise(900,1.1,.5*g,0,'bandpass',.7);for(const f of [466,494,698,740,1109])tone(f*1.6,1.3,.13*g,'sawtooth',0,f*.7);tone(70,1,.5*g,'sine',0,30)}
 export const power=()=>{tone(50,3,.25,'sawtooth',0,100);tone(100,3,.12,'square',.4,100);slam(.6,0)},ring=p=>{for(let i=0;i<14;i++)tone(i%2?1180:1480,.07,.1,'square',i*.055,i%2?1180:1480,p)};
+// Görev sesleri: anahtar halkası, kazma, düz çizgi, mutfak zili, patlama
+export const halka=(g,p=0)=>{for(let i=0;i<6;i++)tone(2700+R()*2600,.07+R()*.08,g*.13,'sine',i*.05+R()*.05,2500+R()*2300,p)},kaz=()=>{noise(520,.24,.5,0,'bandpass',1.2,0,240);noise(2600,.16,.16,0,'bandpass',2,.05);noise(300,.3,.3,0,'lowpass',1,.28)},uyut=()=>{tone(960,1.5,.07,'sine',0,960);tone(240,1.8,.1,'sine',.3,120);noise(700,1.3,.14,0,'bandpass',1.5,.3,300)},zil=(g,p=0)=>{for(let i=0;i<16;i++)tone(i%2?2350:2790,.045,g*.15,'triangle',i*.05,i%2?2350:2790,p)},patlama=()=>{noise(90,3.2,1.8,0);noise(700,1.6,1.1,0,'lowpass',1,0,80);tone(48,2.4,1.1,'sine',0,22);for(let i=0;i<8;i++)noise(1800+R()*2500,.3,.35,R()*2-1,'bandpass',2,.15+R()*1.1)};
 // Kutudan gelen ninni, kendi ezgisi
 const NI=[659,622,494,0,587,554,440,0,494,523,494,415,440,0,0,0];let ni=0;export const lull=(g,p)=>{const f=NI[ni++%16];if(f&&g>.004){tone(f*2,1.1,g,'sine',0,f*2,p);tone(f*4.02,.4,g*.25,'sine',0,f*4.02,p)}};
 // Kat havası: yağmur, kazan, damla
