@@ -110,6 +110,8 @@ function bas(){if(K.mode!=='play'||!act?.f)return;basili=true;if(K.mini)return;i
 const durdur=()=>U.durdur(ev);$('k-pause').onclick=()=>K.mode==='play'&&durdur();$('k-map').onclick=()=>K.mode==='play'&&U.plan();
 addEventListener('keydown',e=>{if(e.repeat)return;inp.k[e.code]=1;if(K.mode==='pause'&&(e.code==='Escape'||e.code==='KeyM')&&$('p-x')){$('p-x').click();return}if(K.mode!=='play')return;const f={KeyF:'li',KeyC:'cr',KeyQ:'ll',KeyR:'lr',KeyH:'sa',KeyG:'at'}[e.code];if(f)E1[f]();if(e.code==='KeyZ'&&P.cam)E1.zo();if(e.code==='KeyE')bas();if(e.code==='Space'){e.preventDefault();nefes(true)}if(e.code==='Escape'||e.code==='KeyP')durdur();if(e.code==='KeyM')U.plan()});addEventListener('keyup',e=>{inp.k[e.code]=0;if(e.code==='KeyE'){tut=null;basili=false}if(e.code==='Space')nefes(false)});addEventListener('blur',()=>{inp.k={};tut=null;basili=false;nefes(false)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){S.suspend();if(K.mode==='play')durdur()}else if(K.mode!=='pause')S.resume()});for(const n of ['gesturestart','contextmenu'])document.addEventListener(n,e=>e.preventDefault());
+// Arama ya da alarm sesi kestiyse ilk dokunuşta geri gelir
+for(const n of ['touchend','pointerup'])document.addEventListener(n,()=>{if(K.mode!=='pause'&&!document.hidden)S.uyan()},{passive:true,capture:true});
 // ---------- Oyun adımı ----------
 let T=0,korku=0;const YN=[...$('yon').children],YG=YN.pop();
 // Kamera açıkken bakılan yazı ve kişi kayda geçer

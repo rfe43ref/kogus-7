@@ -97,7 +97,7 @@ export const GV={
 3:{ip:'Buğulu aynalardaki sayılar yalnız kamerada görünür. Altındaki noktalar sırasını söyler',bas:()=>({f:Array(K.az?3:4).fill(0),d:0}),need:()=>g().f.length+1,got:()=>top(g().f)+g().d,adet:()=>g().f.length+1,
  kur(h){this.k=g().f.map(()=>1+(h.R()*9|0));this.k.forEach((s,n)=>{for(let q=0;q<h.uzak.length;q++){const r=h.uzak[(n+q*g().f.length)%h.uzak.length],w=h.bosDuvar(r);if(!w)continue;h.it('gorev',{...w,y:1.52,r},{g:'ayna',n,s,duvar:1});break}});h.it('gorev',{...h.cikis(),y:1.36},{g:'tus',duvar:1})},
  ciz:i=>i.g==='tus'?E.tuslar():E.ayna(i.s,i.n+1),
- bilinen(){return g().f.map((f,n)=>f?this.k[n]:'_').join('\u00a0')},
+ bilinen(){return g().f.map((f,n)=>f?this.k[n]:'?').join('\u00a0')},
  amac(){return top(g().f)<g().f.length?`Aynalara kamerayla bak, şifre: ${this.bilinen()}`:`Çıkışın yanındaki tuşlara gir: ${this.bilinen()}`},
  hedef(){return top(g().f)<g().f.length?ilk('ayna').filter(i=>!g().f[i.n]):ilk('tus')},
  tazele(){for(const i of ilk('ayna'))i.done=g().f[i.n];for(const i of ilk('tus')){i.her=top(g().f)===g().f.length;i.done=g().d;if(g().d&&i.m)i.m.isik.material.color.set(0x59ff8a)}},
@@ -192,7 +192,7 @@ export const GV={
  tazele(){for(const i of ilk('verici')){i.done=g().v[i.n]>=1;if(i.m){i.m.a.visible=!i.done;i.m.b.visible=i.done}}},
  bul(c){for(const i of ilk('verici'))if(!i.done)c(i.x,i.z,1.8,'ayarla',K.mini?'Basılı tut: ibre sağa gider':'Frekansı ayarla',()=>{if(!K.mini){K.mini={i,y:.12,v:0,b:.5,t:R()*9};P.h=Math.atan2(-(i.x-P.x),-(i.z-P.z));K.U.hud()}},0,-.4,i)},
  // Basılı tutunca ibre sağa, bırakınca sola gider. Bant yavaşça gezer
- mini(dt,bas){const m=K.mini,n=m.i.n,v=g().v,k=g().v.filter(v=>v>=1).length;m.t+=dt;m.b=clamp(.5+.3*sin(m.t*(.42+k*.1))+.13*sin(m.t*1.13),.14,.86);m.v+=((bas?.62:-.5)-m.v)*Math.min(1,dt*5);m.y=clamp(m.y+m.v*dt,0,1);if(m.y===0||m.y===1)m.v=0;m.g=.115-.012*k+(O.dif==='kolay'?.03:0);const ic=Math.abs(m.y-m.b)<m.g;m.ic=ic;v[n]=clamp(v[n]+(ic?dt/6.5:-dt/16),0,1);if((m.s=(m.s||0)-dt)<0){m.s=ic?.42:.13;if(ic)S.lull(.09,0);else S.cizirti(.1,0)}if((m.k=(m.k||1)-dt)<0){m.k=1;A.gurultu(P.x,P.z,5)}
+ mini(dt,bas){const m=K.mini,n=m.i.n,v=g().v,k=g().v.filter(v=>v>=1).length;m.t+=dt;m.b=clamp(.5+.3*sin(m.t*(.42+k*.1))+.13*sin(m.t*1.13),.14,.86);m.v+=((bas?.62:-.5)-m.v)*Math.min(1,dt*5);m.y=clamp(m.y+m.v*dt,0,1);if(m.y===0||m.y===1)m.v=0;m.g=.115-.012*k+(O.dif==='kolay'?.03:0);const ic=Math.abs(m.y-m.b)<m.g;m.ic=ic;v[n]=clamp(v[n]+(ic?dt/6.5:-dt/16),0,1);if((m.s=(m.s||0)-dt)<0){m.s=ic?.42:.13;if(ic)S.lull(.09,0);else S.cizirti(.2,0)}if((m.k=(m.k||1)-dt)<0){m.k=1;A.gurultu(P.x,P.z,5)}
   if(v[n]>=1){K.mini=null;this.tazele();S.sekizGit(0);S.slam(.4,0);const q=v.filter(v=>v<1).length;K.ilerledi(3);if(q)say(`Verici sustu. ${q} tane kaldı`,2.8);else K.kilitAc('Yayın kesildi. Hepsi uyandı, kaç',0)}}}};
 // ---------- Ortak ----------
 // Uzun süre ilerleyemeyene haritada işaret
