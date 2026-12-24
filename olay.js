@@ -41,7 +41,7 @@ export function tik(dt,t,nv){const cp=ka.position,L=K.L;K.sim=Math.max(0,(K.sim|
   // Şimşek
   if((L.out||K.pen.length&&L.id!==11)&&(ol.sim-=dt)<0){ol.sim=(L.out?13:24)+R()*26;K.sim=az?.35:1;if(!az)setTimeout(()=>K.sim=Math.max(K.sim,.8),130);S.gok(L.out?1:.55)}
   // Buhar
-  K.sis=false;for(const b of K.buh){const d=hyp(b.x-P.x,b.z-P.z);b.t-=dt;if(b.t<0){b.t=5+R()*6;b.a=2.4+R()*1.6;if(d<13)S.buhar(.16*(1-d/13),panTo(b.x,b.z))}if(b.a>0){b.a-=dt;if(d<1.7)K.sis=true;if(d<13&&R()<dt*9){const q=bul.find(q=>q.t>1.7);if(q){q.t=0;q.m.position.set(b.x,b.y,b.z);q.v=[(R()-.5)*.6,-1.1-R()*.5,(R()-.5)*.6+(b.y?0:0)]}}}}
+  K.sis=K.gsis>0;for(const b of K.buh){const d=hyp(b.x-P.x,b.z-P.z);b.t-=dt;if(b.t<0){b.t=5+R()*6;b.a=2.4+R()*1.6;if(d<13)S.buhar(.16*(1-d/13),panTo(b.x,b.z))}if(b.a>0){b.a-=dt;if(d<1.7)K.sis=true;if(d<13&&R()<dt*9){const q=bul.find(q=>q.t>1.7);if(q){q.t=0;q.m.position.set(b.x,b.y,b.z);q.v=[(R()-.5)*.6,-1.1-R()*.5,(R()-.5)*.6+(b.y?0:0)]}}}}
   for(const q of bul){if(q.t>1.7){q.m.visible=false;continue}q.t+=dt;q.m.visible=true;q.m.position.x+=q.v[0]*dt;q.m.position.y=Math.max(.3,q.m.position.y+q.v[1]*dt);q.m.position.z+=q.v[2]*dt;q.v[1]*=1-dt*.8;const s=.35+q.t*1.15;q.m.scale.set(s,s,1);q.m.material.opacity=.55*Math.min(1,q.t*5)*(1-q.t/1.7)}
   // Perdeler
   for(const p of K.per){const d=hyp(p.x-P.x,p.z-P.z);if(Math.abs(p.x-P.x)<.45&&Math.abs(p.z-P.z)<p.b/2&&P.mv>.4){if(p.s<.3)S.noise(1700,.35,.1,0,'bandpass',1);p.s=1}for(const e of K.en)if(Math.abs(p.x-e.x)<.5&&Math.abs(p.z-e.z)<p.b/2)p.s=1;p.s*=1-dt*1.3;if(d<12)p.m.rotation.x=Math.sin(t*1.1+p.x)*.014+Math.sin(t*6.5)*.17*p.s}

@@ -17,7 +17,11 @@ export const TEMA=[
  {w:'karo',f:'dama',c:'panel',p:['#93b8a4','#c0c5b6','#b9c2b8','#8d9b92']},{w:'lambri',f:'ahsap',c:'panel',p:['#64492f','#a0967b','#75563a','#4c3724']},
  {w:'tugla',f:'beton',c:'beton',p:['#7e4632','#3b2821','#6d675f','#4b4743']},{w:'tugla',f:'ahsap',c:'ahsap',p:['#6a6660','#3a3835','#5a4c3c','#3f352a']},
  {w:'karo',f:'beton',c:'beton',p:['#b9c6ce','#8f9999','#7d8382','#565c5c']},{w:'karo',f:'kucuk',c:'beton',p:['#8f9c9f','#727c7c','#56605f','#3d4646']},
- {w:'tugla',f:'cim',c:null,p:['#6a5d52','#332e29','#38462b','#57534a']},{w:'yastik',f:'linol',c:'panel',p:['#d0cab4','#8e8974','#a8a794','#8b8a79']}];
+ {w:'tugla',f:'cim',c:null,p:['#6a5d52','#332e29','#38462b','#57534a']},{w:'yastik',f:'linol',c:'panel',p:['#d0cab4','#8e8974','#a8a794','#8b8a79']},
+ {w:'boya',f:'dama',c:'panel',p:['#7f9fb0','#d6c496','#b89a78','#7c9488']},{w:'tugla',f:'ahsap',c:'ahsap',p:['#8d8573','#46413a','#5c4632','#3b2d22']},
+ {w:'boya',f:'linol',c:'panel',p:['#77704a','#b3aa84','#8d8768','#5f5c4c']},{w:'lambri',f:'ahsap',c:'panel',p:['#4d2c20','#7c4038','#6d4a30','#46301f']},
+ {w:'boya',f:'linol',c:'panel',p:['#612529','#6b5148','#5a4240','#3c3030']},{w:'boya',f:'beton',c:'beton',p:['#56625a','#8b8f85','#75766c','#4f524b']},
+ {w:'boya',f:'dama',c:'panel',p:['#3f6468','#c6bea2','#a6a48c','#55665f']}];
 // Renk ve kabartma tuvali birlikte boyanır
 function ikili(w,h,draw){const c=cv(w,h),b=cv(w/2,h/2),g=c.getContext('2d'),k=b.getContext('2d');k.scale(.5,.5);k.fillStyle='#909090';k.fillRect(0,0,w,h);draw(g,k);return[c,b].map((e,i)=>{const t=new THREE.CanvasTexture(e);if(!i)t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=i?1:4;return t})}
 const DV={
